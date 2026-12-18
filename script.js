@@ -7,6 +7,54 @@
   const mobileDrawer = document.getElementById("mobileDrawer");
   const timeline = document.getElementById("experienceTimeline");
   const timelineFill = document.getElementById("timelineFill");
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  // 0. Theme Switcher (Light / Dark Mode)
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+      );
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#0d121b" : "#faf9f6");
+    }
+    window.dispatchEvent(new CustomEvent("portfolio-theme-change"));
+  };
+
+  let initialTheme = "light";
+  try {
+    const storedTheme = localStorage.getItem("portfolio-theme");
+    if (storedTheme === "dark" || storedTheme === "light") {
+      initialTheme = storedTheme;
+    } else if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches
+    ) {
+      initialTheme = "dark";
+    }
+  } catch {
+    initialTheme = "light";
+  }
+  applyTheme(initialTheme);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const nextTheme =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem("portfolio-theme", nextTheme);
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+    });
+  }
 
   // 1. Scroll progress, sticky header state, and timeline fill
   const handleScroll = () => {
@@ -331,13 +379,20 @@
       rows = Math.ceil(height / spacing) + 2;
     };
 
-    const drawContourRibbons = (t, scrollOffset) => {
-      const ribbons = [
-        { baseY: height * 0.22, amp: 34, freq: 0.0032, speed: 0.7, color: "rgba(30, 64, 175, 0.085)" },
-        { baseY: height * 0.38, amp: 26, freq: 0.0041, speed: -0.55, color: "rgba(194, 106, 61, 0.07)" },
-        { baseY: height * 0.64, amp: 38, freq: 0.0028, speed: 0.5, color: "rgba(30, 64, 175, 0.065)" },
-        { baseY: height * 0.8, amp: 24, freq: 0.0038, speed: -0.65, color: "rgba(15, 118, 110, 0.06)" },
-      ];
+    const drawContourRibbons = (t, scrollOffset, isDark) => {
+      const ribbons = isDark
+        ? [
+            { baseY: height * 0.22, amp: 34, freq: 0.0032, speed: 0.7, color: "rgba(96, 165, 250, 0.13)" },
+            { baseY: height * 0.38, amp: 26, freq: 0.0041, speed: -0.55, color: "rgba(224, 130, 82, 0.1)" },
+            { baseY: height * 0.64, amp: 38, freq: 0.0028, speed: 0.5, color: "rgba(96, 165, 250, 0.095)" },
+            { baseY: height * 0.8, amp: 24, freq: 0.0038, speed: -0.65, color: "rgba(45, 212, 191, 0.085)" },
+          ]
+        : [
+            { baseY: height * 0.22, amp: 34, freq: 0.0032, speed: 0.7, color: "rgba(30, 64, 175, 0.085)" },
+            { baseY: height * 0.38, amp: 26, freq: 0.0041, speed: -0.55, color: "rgba(194, 106, 61, 0.07)" },
+            { baseY: height * 0.64, amp: 38, freq: 0.0028, speed: 0.5, color: "rgba(30, 64, 175, 0.065)" },
+            { baseY: height * 0.8, amp: 24, freq: 0.0038, speed: -0.65, color: "rgba(15, 118, 110, 0.06)" },
+          ];
 
       ctx.lineWidth = 1.15;
       ribbons.forEach((ribbon, idx) => {
@@ -370,6 +425,8 @@
     const drawFrame = (time) => {
       ctx.clearRect(0, 0, width, height);
 
+      const isDark = document.documentElement.dataset.theme === "dark";
+
       pointer.x += (pointer.targetX - pointer.x) * 0.12;
       pointer.y += (pointer.targetY - pointer.y) * 0.12;
 
@@ -380,15 +437,15 @@
       // Soft studio halo around active pointer
       if (pointer.active) {
         const halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
-        halo.addColorStop(0, "rgba(30, 64, 175, 0.06)");
-        halo.addColorStop(0.5, "rgba(194, 106, 61, 0.025)");
+        halo.addColorStop(0, isDark ? "rgba(96, 165, 250, 0.09)" : "rgba(30, 64, 175, 0.06)");
+        halo.addColorStop(0.5, isDark ? "rgba(224, 130, 82, 0.035)" : "rgba(194, 106, 61, 0.025)");
         halo.addColorStop(1, "rgba(30, 64, 175, 0)");
         ctx.fillStyle = halo;
         ctx.fillRect(0, 0, width, height);
       }
 
       // Smooth drifting topographic contour curves
-      drawContourRibbons(t, scrollOffset);
+      drawContourRibbons(t, scrollOffset, isDark);
 
       const activePoints = [];
 
@@ -406,7 +463,7 @@
           let y = baseY + wave;
 
           let radius = 1.1;
-          let fillStyle = "rgba(17, 24, 39, 0.13)";
+          let fillStyle = isDark ? "rgba(226, 232, 240, 0.16)" : "rgba(17, 24, 39, 0.13)";
           const isAnchor = r % 4 === 0 && c % 4 === 0;
 
           if (pointer.active) {
@@ -423,11 +480,18 @@
               y += Math.sin(angle) * eased * 8;
 
               radius = 1.15 + eased * 1.65;
-              const alpha = 0.18 + eased * 0.55;
-              fillStyle =
-                strength > 0.45
-                  ? `rgba(30, 64, 175, ${alpha.toFixed(3)})`
-                  : `rgba(194, 106, 61, ${(alpha * 0.9).toFixed(3)})`;
+              const alpha = 0.2 + eased * 0.55;
+              if (isDark) {
+                fillStyle =
+                  strength > 0.45
+                    ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
+                    : `rgba(224, 130, 82, ${(alpha * 0.92).toFixed(3)})`;
+              } else {
+                fillStyle =
+                  strength > 0.45
+                    ? `rgba(30, 64, 175, ${alpha.toFixed(3)})`
+                    : `rgba(194, 106, 61, ${(alpha * 0.9).toFixed(3)})`;
+              }
 
               if (strength > 0.24) {
                 activePoints.push({ x, y, strength });
@@ -436,7 +500,13 @@
           }
 
           if (isAnchor) {
-            ctx.strokeStyle = pointer.active ? "rgba(30, 64, 175, 0.16)" : "rgba(17, 24, 39, 0.12)";
+            ctx.strokeStyle = isDark
+              ? pointer.active
+                ? "rgba(96, 165, 250, 0.22)"
+                : "rgba(226, 232, 240, 0.14)"
+              : pointer.active
+              ? "rgba(30, 64, 175, 0.16)"
+              : "rgba(17, 24, 39, 0.12)";
             ctx.lineWidth = 0.9;
             ctx.beginPath();
             ctx.moveTo(x - 3.2, y);
@@ -461,8 +531,10 @@
             const b = activePoints[j];
             const dist = Math.hypot(a.x - b.x, a.y - b.y);
             if (dist < spacing * 1.55) {
-              const lineAlpha = Math.min(a.strength, b.strength) * 0.24;
-              ctx.strokeStyle = `rgba(30, 64, 175, ${lineAlpha.toFixed(3)})`;
+              const lineAlpha = Math.min(a.strength, b.strength) * (isDark ? 0.28 : 0.24);
+              ctx.strokeStyle = isDark
+                ? `rgba(96, 165, 250, ${lineAlpha.toFixed(3)})`
+                : `rgba(30, 64, 175, ${lineAlpha.toFixed(3)})`;
               ctx.beginPath();
               ctx.moveTo(a.x, a.y);
               ctx.lineTo(b.x, b.y);
@@ -491,6 +563,10 @@
 
     window.addEventListener("resize", () => {
       resize();
+      if (prefersReducedMotion) drawFrame(0);
+    });
+
+    window.addEventListener("portfolio-theme-change", () => {
       if (prefersReducedMotion) drawFrame(0);
     });
 
