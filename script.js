@@ -497,6 +497,7 @@
     window.addEventListener(
       "pointermove",
       (e) => {
+        if (e.pointerType === "touch") return;
         pointer.targetX = e.clientX;
         pointer.targetY = e.clientY;
         if (!pointer.active) {
@@ -530,9 +531,9 @@ AI & ML ENGINEER
 Email: patelpreet3118@gmail.com | Location: Padra, Vadodara
 LinkedIn: Patel Preet | GitHub: https://github.com/preetpate
 
-================================================================================
+========================================
 PROFESSIONAL SUMMARY
-================================================================================
+========================================
 Motivated AI/ML enthusiast with hands-on experience in Python, SQL, data analysis,
 and machine learning projects. Skilled in data preprocessing, EDA, visualization,
 and implementing basic ML models using Scikit-learn. Developed practical projects
@@ -540,9 +541,9 @@ including predictive maintenance, customer churn prediction, and sales & profit
 analysis, and currently strengthening knowledge of machine learning and AI
 concepts through hands-on learning.
 
-================================================================================
+========================================
 TECHNICAL SKILLS
-================================================================================
+========================================
 - Languages & Querying: Python, SQL
 - Data Analysis & ML Libraries: NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn
 - Machine Learning: Linear Regression, Feature Engineering, Logistic Regression,
@@ -554,9 +555,9 @@ TECHNICAL SKILLS
 - Databases: MySQL
 - Version Control: Git, GitHub
 
-================================================================================
+========================================
 PROJECTS
-================================================================================
+========================================
 1. AI-Powered Predictive Maintenance & Equipment Failure Prediction
    Tech Stack: Python, Pandas, NumPy, Scikit-learn, SHAP, Streamlit
    GitHub: https://github.com/preetpate/predictive_maintenance-Streamlit-project
@@ -588,9 +589,9 @@ PROJECTS
    - Created sales and profit trend charts, monthly order analysis, a
      correlation heatmap, and a Sales-vs-Profit scatter plot.
 
-================================================================================
+========================================
 EXPERIENCE
-================================================================================
+========================================
 AI & ML Intern — MaMo TechnoLabs LLP (Sep 2026 – Oct 2026)
 - Worked with Python, NumPy, Pandas, Matplotlib, and Seaborn for data analysis
   and visualization.
@@ -601,21 +602,21 @@ AI & ML Intern — MaMo TechnoLabs LLP (Sep 2026 – Oct 2026)
 - Gained practical understanding of the end-to-end AI/ML workflow from data
   preparation to model evaluation.
 
-================================================================================
+========================================
 EDUCATION
-================================================================================
+========================================
 Diploma in Computer Engineering
 Parul University | 2022 – 2025 | CGPA: 7.45
 
-================================================================================
+========================================
 CERTIFICATIONS
-================================================================================
+========================================
 - Python — HackerRank
 - SQL (Intermediate) — HackerRank
 
-================================================================================
+========================================
 LANGUAGES
-================================================================================
+========================================
 Gujarati, Hindi, Conversational English
 `;
 
@@ -716,7 +717,13 @@ Gujarati, Hindi, Conversational English
     };
 
     downloadTriggers.forEach((btn) => {
-      btn.addEventListener("click", () => triggerTxtDownload(btn));
+      btn.addEventListener("click", () => {
+        triggerTxtDownload(btn);
+        if (menuToggle && mobileDrawer) {
+          menuToggle.setAttribute("aria-expanded", "false");
+          mobileDrawer.hidden = true;
+        }
+      });
     });
 
     if (printResumeBtn) {
