@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pritkumar Patel — AI &amp; ML Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Pritkumar Patel (Prit Patel), AI &amp; ML Engineer focused on Python, SQL, Scikit-learn, SHAP explainability, and practical machine learning systems."
+  />
+
+  <!-- Fonts: Editorial Serif + Geometric Humanist Sans + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Animated Background -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="editorial-grid-lines"></div>
+    <div class="ambient-wash ambient-wash--one"></div>
+    <div class="ambient-wash ambient-wash--two"></div>
+    <div class="ambient-wash ambient-wash--three"></div>
+    <canvas id="bgCanvas" class="bg-canvas"></canvas>
+    <div class="paper-grain"></div>
+  </div>
+
+  <!-- Subtle top scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pritkumar Patel Home">
+        <span class="brand__mark" aria-hidden="true">PP</span>
+        <span class="brand__text">
+          <span class="brand__name">Pritkumar Patel</span>
+          <span class="brand__role">AI &amp; ML Engineer</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#work" class="nav__link">Projects</a>
+        <a href="#experience" class="nav__link">Experience</a>
+        <a href="#skills" class="nav__link">Skills</a>
+        <button type="button" class="nav__link nav__btn" data-open-resume>Resume</button>
+        <a href="#contact" class="nav__link nav__link--cta">Contact</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer__links">
+        <a href="#work" class="mobile-link">Projects</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <button type="button" class="mobile-link mobile-link--btn" data-open-resume>View Resume (Text)</button>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow reveal-hero" style="--delay: 0ms;">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to AI &amp; ML Roles · Padra, Vadodara</span>
+          </div>
+
+          <h1 class="hero__title">
+            <span class="line-mask"><span class="line-reveal" style="--delay: 80ms;">Turning raw data into</span></span>
+            <span class="line-mask"><span class="line-reveal" style="--delay: 170ms;"><em>reliable</em> machine learning</span></span>
+            <span class="line-mask"><span class="line-reveal" style="--delay: 260ms;">systems.</span></span>
+          </h1>
+
+          <p class="hero__summary reveal-hero" style="--delay: 340ms;">
+            I&rsquo;m <strong>Prit Patel</strong> &mdash; an AI &amp; ML practitioner working with Python, SQL,
+            and Scikit-learn to clean messy datasets, engineer thoughtful features, and build
+            interpretable models grounded in honest evaluation.
+          </p>
+
+          <div class="hero__actions reveal-hero" style="--delay: 420ms;">
+            <a href="#work" class="btn btn--primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <button type="button" class="btn btn--secondary" data-open-resume>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 2.5H9.5L12.5 5.5V13.5H4.5V2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M9.5 2.5V5.5H12.5M6.5 8.5H10.5M6.5 11H9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>View Resume (Text)</span>
+            </button>
+
+            <button type="button" class="btn btn--ghost" data-download-resume>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5V10.5M8 10.5L5 7.5M8 10.5L11 7.5M3 13H13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="download-btn__label">Download Resume</span>
+            </button>
+          </div>
+
+          <div class="hero__meta reveal-hero" style="--delay: 500ms;">
+            <button
+              type="button"
+              class="meta-copy-btn copy-email-btn"
+              data-email="patelpreet3118@gmail.com"
+            >
+              <span>patelpreet3118@gmail.com</span>
+              <span class="copy-badge" aria-live="polite">Copy</span>
+            </button>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <a href="https://github.com/preetpate" target="_blank" rel="noopener noreferrer" class="meta-link">
+              GitHub / preetpate
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="meta-text">Diploma in CE (CGPA 7.45)</span>
+          </div>
+        </div>
+
+        <!-- Dark Slate Contrast Notebook Card -->
+        <aside class="notebook-card reveal-hero" style="--delay: 300ms;" aria-label="Interactive project snapshot">
+          <div class="notebook-card__header">
+            <div class="notebook-card__tabs" role="tablist" aria-label="Select project preview">
+              <button type="button" class="nb-tab is-active" role="tab" aria-selected="true" data-preview="maintenance">
+                01. Failure Risk
+              </button>
+              <button type="button" class="nb-tab" role="tab" aria-selected="false" data-preview="churn">
+                02. Churn
+              </button>
+              <button type="button" class="nb-tab" role="tab" aria-selected="false" data-preview="sales">
+                03. Sales EDA
+              </button>
+            </div>
+            <span class="nb-tag" id="nbTag">SHAP + Streamlit</span>
+          </div>
+
+          <div class="notebook-card__body">
+            <div class="nb-headline-row">
+              <h2 class="nb-title" id="nbTitle">14-Day Equipment Failure Prediction</h2>
+              <span class="nb-metric" id="nbMetric">~8% positive class</span>
+            </div>
+            <p class="nb-desc" id="nbDesc">
+              Evaluated Random Forest &amp; Gradient Boosting across 400 industrial machine records using PR-AUC, ROC-AUC, and SHAP values.
+            </p>
+
+            <!-- Dynamic SVG Chart Container -->
+            <div class="nb-chart-box" id="nbChartBox" aria-hidden="true"></div>
+
+            <div class="nb-pipeline">
+              <div class="nb-step">
+                <span class="nb-step__num">01</span>
+                <span class="nb-step__label">Clean &amp; EDA</span>
+              </div>
+              <div class="nb-step">
+                <span class="nb-step__num">02</span>
+                <span class="nb-step__label">Features</span>
+              </div>
+              <div class="nb-step">
+                <span class="nb-step__num">03</span>
+                <span class="nb-step__label">Scikit-learn</span>
+              </div>
+              <div class="nb-step">
+                <span class="nb-step__num">04</span>
+                <span class="nb-step__label">Interpret</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Editorial Glance Strip -->
+      <div class="container">
+        <div class="glance-strip reveal-hero" style="--delay: 580ms;">
+          <div class="glance-item">
+            <span class="glance-item__value">03</span>
+            <span class="glance-item__label">End-to-End ML &amp; EDA Projects</span>
+          </div>
+          <div class="glance-item">
+            <span class="glance-item__value">Intern</span>
+            <span class="glance-item__label">AI &amp; ML · MaMo TechnoLabs LLP</span>
+          </div>
+          <div class="glance-item">
+            <span class="glance-item__value">7.45</span>
+            <span class="glance-item__label">CGPA · Parul University (&rsquo;22–&rsquo;25)</span>
+          </div>
+          <div class="glance-item">
+            <span class="glance-item__value">2x</span>
+            <span class="glance-item__label">HackerRank · Python &amp; SQL (Int.)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2 class="section-title">Hands-on ML &amp; analytics projects</h2>
+          </div>
+          <p class="section-aside">
+            Built from raw datasets with explicit preprocessing, deliberate metric selection, and clear visual interpretation.
+          </p>
+        </div>
+
+        <div class="projects-list">
+          <!-- Project 1 -->
+          <article class="project-card interactive-surface reveal-on-scroll">
+            <div class="project-card__top">
+              <div class="project-card__meta">
+                <span class="project-num">01</span>
+                <span class="project-type">Predictive Modeling · Imbalanced Classification</span>
+              </div>
+              <a
+                href="https://github.com/preetpate/predictive_maintenance-Streamlit-project"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-repo"
+              >
+                <span>GitHub Repository</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="project-card__main">
+              <div class="project-card__info">
+                <h3 class="project-title">AI-Powered Predictive Maintenance &amp; Equipment Failure Prediction</h3>
+                <p class="project-summary">
+                  Built a machine learning system to predict whether industrial equipment is likely to fail within the next 14 days, helping maintenance teams prioritize high-risk machines.
+                </p>
+
+                <div class="stack-row" aria-label="Tech stack">
+                  <span class="pill">Python</span>
+                  <span class="pill">Pandas</span>
+                  <span class="pill">NumPy</span>
+                  <span class="pill">Scikit-learn</span>
+                  <span class="pill">SHAP</span>
+                  <span class="pill">Streamlit</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="details-toggle"
+                  aria-expanded="false"
+                  data-target="project-1-details"
+                >
+                  <span>Read technical notes</span>
+                  <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="project-details" id="project-1-details">
+                  <div class="project-details__inner">
+                    <p class="dataset-note">
+                      <strong>Dataset:</strong> 400 synthetic industrial machine records with 14 sensor, operational, and maintenance features covering Pumps, Compressors, Motors, Conveyors, and Turbines (~8% failure rate).
+                    </p>
+                    <ul class="bullet-list">
+                      <li>Cleaned and prepared 400 machine records across temperature, vibration, pressure, load, oil quality, machine age, and prior failure history.</li>
+                      <li>Trained and compared <strong>Random Forest</strong> and <strong>Gradient Boosting</strong> classifiers for 14-day failure risk prediction.</li>
+                      <li>Evaluated models using <strong>ROC-AUC</strong>, <strong>PR-AUC</strong>, Precision-Recall curves, and confusion matrices to handle class imbalance honestly.</li>
+                      <li>Integrated <strong>SHAP explainability</strong> to surface global failure drivers and per-machine risk explanations inside a Streamlit dashboard.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual SVG Figure -->
+              <div class="project-visual">
+                <div class="visual-caption">
+                  <span>SHAP Risk Drivers</span>
+                  <span>14-day horizon</span>
+                </div>
+                <svg class="data-svg shap-svg" viewBox="0 0 320 170" role="img" aria-label="Illustrative SHAP feature contribution chart">
+                  <line x1="120" y1="16" x2="120" y2="152" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 3" />
+                  <text x="16" y="38" class="svg-label">Vibration RMS</text>
+                  <rect x="120" y="25" width="150" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 0ms;" />
+                  <text x="276" y="37" class="svg-val">+0.42</text>
+
+                  <text x="16" y="70" class="svg-label">Bearing Temp</text>
+                  <rect x="120" y="57" width="112" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 80ms;" />
+                  <text x="238" y="69" class="svg-val">+0.31</text>
+
+                  <text x="16" y="102" class="svg-label">Prior Failures</text>
+                  <rect x="120" y="89" width="76" height="16" rx="3" class="bar-warm anim-bar" style="--bar-delay: 160ms;" />
+                  <text x="202" y="101" class="svg-val">+0.21</text>
+
+                  <text x="16" y="134" class="svg-label">Oil Quality</text>
+                  <rect x="64" y="121" width="56" height="16" rx="3" class="bar-muted anim-bar" style="--bar-delay: 240ms;" />
+                  <text x="30" y="133" class="svg-val">-0.16</text>
+
+                  <text x="120" y="164" text-anchor="middle" class="svg-axis">Impact on failure risk</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card interactive-surface reveal-on-scroll">
+            <div class="project-card__top">
+              <div class="project-card__meta">
+                <span class="project-num">02</span>
+                <span class="project-type">Supervised Classification · Feature Engineering</span>
+              </div>
+              <a
+                href="https://github.com/preetpate/Customer-Churn-Ml"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-repo"
+              >
+                <span>GitHub Repository</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="project-card__main">
+              <div class="project-card__info">
+                <h3 class="project-title">Customer Churn Prediction</h3>
+                <p class="project-summary">
+                  Built a machine learning classification pipeline to identify customers likely to churn based on behavioral and account-level attributes.
+                </p>
+
+                <div class="stack-row" aria-label="Tech stack">
+                  <span class="pill">Python</span>
+                  <span class="pill">Pandas</span>
+                  <span class="pill">NumPy</span>
+                  <span class="pill">Scikit-learn</span>
+                  <span class="pill">Matplotlib</span>
+                  <span class="pill">Seaborn</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="details-toggle"
+                  aria-expanded="false"
+                  data-target="project-2-details"
+                >
+                  <span>Read technical notes</span>
+                  <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="project-details" id="project-2-details">
+                  <div class="project-details__inner">
+                    <p class="dataset-note">
+                      <strong>Dataset:</strong> Customer churn dataset capturing account tenure, usage, and customer-related attributes.
+                    </p>
+                    <ul class="bullet-list">
+                      <li>Conducted exploratory data analysis with Matplotlib and Seaborn to uncover distributions, class proportions, and churn patterns.</li>
+                      <li>Built a reproducible preprocessing workflow covering categorical feature encoding, numerical scaling, and feature engineering.</li>
+                      <li>Trained and evaluated supervised classification models in Scikit-learn to flag at-risk accounts early.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-visual">
+                <div class="visual-caption">
+                  <span>Workflow Pipeline</span>
+                  <span>EDA → Classification</span>
+                </div>
+                <svg class="data-svg pipeline-svg" viewBox="0 0 320 170" role="img" aria-label="Classification pipeline diagram">
+                  <rect x="18" y="26" width="84" height="44" rx="6" class="node-box" />
+                  <text x="60" y="46" text-anchor="middle" class="node-title">Raw Data</text>
+                  <text x="60" y="60" text-anchor="middle" class="node-sub">EDA &amp; Checks</text>
+
+                  <path d="M102 48 H128" class="flow-line" />
+                  <polygon points="128,44 136,48 128,52" fill="#1E40AF" />
+
+                  <rect x="136" y="26" width="88" height="44" rx="6" class="node-box" />
+                  <text x="180" y="46" text-anchor="middle" class="node-title">Preprocess</text>
+                  <text x="180" y="60" text-anchor="middle" class="node-sub">Encode &amp; Scale</text>
+
+                  <path d="M180 70 V98" class="flow-line" />
+                  <polygon points="176,98 180,106 184,98" fill="#1E40AF" />
+
+                  <rect x="120" y="106" width="120" height="44" rx="6" class="node-box node-box--highlight" />
+                  <text x="180" y="126" text-anchor="middle" class="node-title node-title--light">Churn Classifier</text>
+                  <text x="180" y="140" text-anchor="middle" class="node-sub node-sub--light">Predict At-Risk Users</text>
+
+                  <rect x="18" y="106" width="84" height="44" rx="6" class="node-box" />
+                  <text x="60" y="126" text-anchor="middle" class="node-title">Features</text>
+                  <text x="60" y="140" text-anchor="middle" class="node-sub">Selection</text>
+
+                  <path d="M102 128 H114" class="flow-line" />
+                  <polygon points="114,124 120,128 114,132" fill="#1E40AF" />
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card interactive-surface reveal-on-scroll">
+            <div class="project-card__top">
+              <div class="project-card__meta">
+                <span class="project-num">03</span>
+                <span class="project-type">Exploratory Data Analysis · Business Insights</span>
+              </div>
+              <a
+                href="https://github.com/preetpate/Sales-Profit-Data-Analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-repo"
+              >
+                <span>GitHub Repository</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="project-card__main">
+              <div class="project-card__info">
+                <h3 class="project-title">Sales &amp; Profit Data Analysis</h3>
+                <p class="project-summary">
+                  Analyzed 6 months of monthly sales, profit, and order records to uncover performance trends and the relationship between revenue volume and profitability.
+                </p>
+
+                <div class="stack-row" aria-label="Tech stack">
+                  <span class="pill">Python</span>
+                  <span class="pill">Pandas</span>
+                  <span class="pill">NumPy</span>
+                  <span class="pill">Matplotlib</span>
+                  <span class="pill">Seaborn</span>
+                </div>
+
+                <button
+                  type="button"
+                  class="details-toggle"
+                  aria-expanded="false"
+                  data-target="project-3-details"
+                >
+                  <span>Read technical notes</span>
+                  <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+
+                <div class="project-details" id="project-3-details">
+                  <div class="project-details__inner">
+                    <p class="dataset-note">
+                      <strong>Dataset:</strong> 6 months of structured business records covering monthly Sales, Profit, and Order counts.
+                    </p>
+                    <ul class="bullet-list">
+                      <li>Cleaned and aggregated monthly sales, profit, and order metrics in Pandas &amp; NumPy.</li>
+                      <li>Built trend lines, monthly order breakdowns, a correlation heatmap, and a Sales-vs-Profit scatter plot using Matplotlib &amp; Seaborn.</li>
+                      <li>Identified margin fluctuations across high-volume vs. high-profit periods to support data-driven business review.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-visual">
+                <div class="visual-caption">
+                  <span>6-Month Trend</span>
+                  <span>Sales vs. Profit</span>
+                </div>
+                <svg class="data-svg trend-svg" viewBox="0 0 320 170" role="img" aria-label="Illustrative 6-month sales and profit trend chart">
+                  <line x1="28" y1="138" x2="296" y2="138" stroke="#D1D5DB" stroke-width="1" />
+                  <line x1="28" y1="100" x2="296" y2="100" stroke="#E5E7EB" stroke-width="1" />
+                  <line x1="28" y1="62" x2="296" y2="62" stroke="#E5E7EB" stroke-width="1" />
+                  <line x1="28" y1="24" x2="296" y2="24" stroke="#E5E7EB" stroke-width="1" />
+
+                  <!-- Sales line -->
+                  <path
+                    d="M36 116 L88 94 L140 102 L192 66 L244 52 L292 34"
+                    fill="none"
+                    stroke="#1E40AF"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="draw-path"
+                  />
+                  <!-- Profit line -->
+                  <path
+                    d="M36 128 L88 118 L140 112 L192 94 L244 86 L292 70"
+                    fill="none"
+                    stroke="#C26A3D"
+                    stroke-width="2"
+                    stroke-dasharray="4 3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="draw-path"
+                  />
+
+                  <circle cx="36" cy="116" r="3.5" fill="#1E40AF" />
+                  <circle cx="88" cy="94" r="3.5" fill="#1E40AF" />
+                  <circle cx="140" cy="102" r="3.5" fill="#1E40AF" />
+                  <circle cx="192" cy="66" r="3.5" fill="#1E40AF" />
+                  <circle cx="244" cy="52" r="3.5" fill="#1E40AF" />
+                  <circle cx="292" cy="34" r="3.5" fill="#1E40AF" />
+
+                  <text x="36" y="156" text-anchor="middle" class="svg-axis">M1</text>
+                  <text x="88" y="156" text-anchor="middle" class="svg-axis">M2</text>
+                  <text x="140" y="156" text-anchor="middle" class="svg-axis">M3</text>
+                  <text x="192" y="156" text-anchor="middle" class="svg-axis">M4</text>
+                  <text x="244" y="156" text-anchor="middle" class="svg-axis">M5</text>
+                  <text x="292" y="156" text-anchor="middle" class="svg-axis">M6</text>
+
+                  <rect x="34" y="14" width="10" height="3" fill="#1E40AF" rx="1" />
+                  <text x="48" y="18" class="svg-axis">Sales</text>
+                  <rect x="92" y="14" width="10" height="3" fill="#C26A3D" rx="1" />
+                  <text x="106" y="18" class="svg-axis">Profit</text>
+                </svg>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education (Deep Midnight Ink Contrast Chapter) -->
+    <section class="section section--dark" id="experience">
+      <div class="container split-layout">
+        <div class="split-layout__sticky reveal-on-scroll">
+          <p class="section-kicker section-kicker--light">Background</p>
+          <h2 class="section-title section-title--light">Experience, education &amp; credentials</h2>
+          <p class="section-aside section-aside--light">
+            Grounded in computer engineering fundamentals, practical SQL querying, and end-to-end machine learning workflows.
+          </p>
+
+          <div class="credential-stack">
+            <div class="credential-card">
+              <span class="credential-card__label">Education</span>
+              <h3 class="credential-card__title">Diploma in Computer Engineering</h3>
+              <p class="credential-card__meta">Parul University · 2022 – 2025 · CGPA 7.45</p>
+            </div>
+
+            <div class="credential-card">
+              <span class="credential-card__label">Certifications</span>
+              <ul class="cert-list">
+                <li>
+                  <span>Python</span>
+                  <span class="cert-issuer">HackerRank</span>
+                </li>
+                <li>
+                  <span>SQL (Intermediate)</span>
+                  <span class="cert-issuer">HackerRank</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="credential-card">
+              <span class="credential-card__label">Languages</span>
+              <p class="credential-card__meta">Gujarati, Hindi, Conversational English</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline" id="experienceTimeline">
+          <div class="timeline__track" aria-hidden="true">
+            <div class="timeline__fill" id="timelineFill"></div>
+          </div>
+
+          <article class="timeline-item reveal-on-scroll">
+            <div class="timeline-item__dot" aria-hidden="true"></div>
+            <div class="timeline-item__card">
+              <div class="timeline-item__head">
+                <div>
+                  <span class="timeline-date">Sep 2026 – Oct 2026</span>
+                  <h3 class="timeline-role">AI &amp; ML Intern</h3>
+                  <p class="timeline-org">MaMo TechnoLabs LLP</p>
+                </div>
+                <span class="badge-outline">Internship</span>
+              </div>
+
+              <ul class="bullet-list bullet-list--dark">
+                <li>Worked with <strong>Python, NumPy, Pandas, Matplotlib, and Seaborn</strong> for structured data analysis and visualization.</li>
+                <li>Practiced <strong>SQL</strong> for data retrieval, filtering, aggregation, and relational database operations.</li>
+                <li>Handled data cleaning, preprocessing, exploratory data analysis (EDA), and baseline machine learning models.</li>
+                <li>Built interactive ML applications using <strong>Streamlit</strong> to present predictions cleanly.</li>
+                <li>Developed practical familiarity with the end-to-end AI/ML lifecycle from data preparation through model evaluation.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-on-scroll">
+            <div class="timeline-item__dot" aria-hidden="true"></div>
+            <div class="timeline-item__card">
+              <div class="timeline-item__head">
+                <div>
+                  <span class="timeline-date">2025 – Present</span>
+                  <h3 class="timeline-role">Independent ML &amp; Analytics Practice</h3>
+                  <p class="timeline-org">Self-Directed Engineering Portfolio</p>
+                </div>
+                <span class="badge-outline">Continuous Learning</span>
+              </div>
+
+              <ul class="bullet-list bullet-list--dark">
+                <li>Deepening practical knowledge across supervised learning, imbalanced classification evaluation (ROC-AUC / PR-AUC), and model interpretability with SHAP.</li>
+                <li>Studying neural network foundations including ANN, CNN, RNN architectures, activation functions, and backpropagation.</li>
+                <li>Maintaining clean, reproducible notebooks and Streamlit demos on GitHub.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal-on-scroll">
+          <div>
+            <p class="section-kicker">Capabilities</p>
+            <h2 class="section-title">Technical toolkit</h2>
+          </div>
+
+          <div class="skill-filters" role="tablist" aria-label="Filter skills by category">
+            <div class="skill-filters__indicator" id="skillIndicator" aria-hidden="true"></div>
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ml">ML &amp; Data</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="dl">Deep Learning</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tools">Tools &amp; DB</button>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="ml">
+            <div class="skill-group__head">
+              <span class="skill-group__index">01</span>
+              <h3 class="skill-group__title">Languages &amp; Querying</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="ml">
+            <div class="skill-group__head">
+              <span class="skill-group__index">02</span>
+              <h3 class="skill-group__title">Data Analysis &amp; ML Libraries</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">NumPy</span>
+              <span class="skill-tag">Pandas</span>
+              <span class="skill-tag">Matplotlib</span>
+              <span class="skill-tag">Seaborn</span>
+              <span class="skill-tag">Scikit-learn</span>
+            </div>
+          </div>
+
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="ml">
+            <div class="skill-group__head">
+              <span class="skill-group__index">03</span>
+              <h3 class="skill-group__title">Machine Learning &amp; Explainability</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">Linear Regression</span>
+              <span class="skill-tag">Logistic Regression</span>
+              <span class="skill-tag">Feature Engineering</span>
+              <span class="skill-tag">Model Evaluation</span>
+              <span class="skill-tag">Streamlit</span>
+              <span class="skill-tag">SHAP</span>
+            </div>
+          </div>
+
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="dl">
+            <div class="skill-group__head">
+              <span class="skill-group__index">04</span>
+              <h3 class="skill-group__title">Deep Learning Foundations</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">ANN</span>
+              <span class="skill-tag">CNN</span>
+              <span class="skill-tag">RNN</span>
+              <span class="skill-tag">Activation Functions</span>
+              <span class="skill-tag">Backpropagation</span>
+            </div>
+          </div>
+
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="tools">
+            <div class="skill-group__head">
+              <span class="skill-group__index">05</span>
+              <h3 class="skill-group__title">Databases &amp; Version Control</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+            </div>
+          </div>
+
+          <div class="skill-group interactive-surface reveal-on-scroll" data-category="tools">
+            <div class="skill-group__head">
+              <span class="skill-group__index">06</span>
+              <h3 class="skill-group__title">Development &amp; AI Workflow</h3>
+            </div>
+            <div class="skill-tags">
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Jupyter Notebook</span>
+              <span class="skill-tag">Anaconda</span>
+              <span class="skill-tag">ChatGPT</span>
+              <span class="skill-tag">Claude</span>
+              <span class="skill-tag">GitHub Copilot</span>
+              <span class="skill-tag">Cursor</span>
+              <span class="skill-tag">Gemini</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact-box reveal-on-scroll">
+          <div class="contact-box__copy">
+            <p class="section-kicker section-kicker--light">Get in Touch</p>
+            <h2 class="contact-title">Open to AI &amp; ML opportunities, internships, and data projects.</h2>
+            <p class="contact-desc">
+              Based in Padra, Vadodara. Feel free to reach out by email, view my resume in text, or explore my code on GitHub.
+            </p>
+            <div class="contact-resume-actions">
+              <button type="button" class="btn btn--dark-outline" data-open-resume>
+                View Resume in Text
+              </button>
+              <button type="button" class="btn btn--dark-solid" data-download-resume>
+                <span class="download-btn__label">Download Resume (.txt)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-box__actions">
+            <a href="mailto:patelpreet3118@gmail.com" class="contact-card">
+              <span class="contact-card__label">Email</span>
+              <span class="contact-card__value">patelpreet3118@gmail.com</span>
+              <span class="contact-card__hint">Send a message ↗</span>
+            </a>
+
+            <a
+              href="https://github.com/preetpate"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card"
+            >
+              <span class="contact-card__label">GitHub</span>
+              <span class="contact-card__value">github.com/preetpate</span>
+              <span class="contact-card__hint">View repositories ↗</span>
+            </a>
+
+            <div class="contact-card contact-card--static">
+              <span class="contact-card__label">LinkedIn &amp; Location</span>
+              <span class="contact-card__value">Patel Preet</span>
+              <span class="contact-card__hint">Padra, Vadodara, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="yearNow">2026</span> Pritkumar Patel. Designed &amp; built with clean HTML, CSS &amp; JavaScript.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Text & Printable Resume Modal -->
+  <div
+    class="resume-modal"
+    id="resumeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="resumeModalTitle"
+    hidden
+  >
+    <div class="resume-modal__backdrop" data-close-resume></div>
+    <div class="resume-modal__dialog">
+      <div class="resume-modal__bar">
+        <div class="resume-modal__heading">
+          <span class="resume-modal__kicker">Resume Document</span>
+          <h2 class="resume-modal__title" id="resumeModalTitle">Pritkumar Patel &mdash; AI &amp; ML Engineer</h2>
+        </div>
+
+        <div class="resume-modal__controls">
+          <div class="resume-view-switch" role="tablist" aria-label="Resume display mode">
+            <button
+              type="button"
+              class="rv-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-resume-view="text"
+            >
+              Plain Text
+            </button>
+            <button
+              type="button"
+              class="rv-btn"
+              role="tab"
+              aria-selected="false"
+              data-resume-view="formatted"
+            >
+              Formatted
+            </button>
+          </div>
+
+          <button type="button" class="rm-action" id="copyResumeBtn">
+            Copy Text
+          </button>
+          <button type="button" class="rm-action rm-action--primary" data-download-resume>
+            <span class="download-btn__label">Download .txt</span>
+          </button>
+          <button type="button" class="rm-action" id="printResumeBtn">
+            Save / Print PDF
+          </button>
+          <button
+            type="button"
+            class="rm-close"
+            id="closeResumeBtn"
+            aria-label="Close resume viewer"
+            data-close-resume
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-modal__body">
+        <!-- Plain Text View (Default) -->
+        <pre class="resume-text-doc" id="resumePlainText"></pre>
+
+        <!-- Clean Formatted / Print-Ready View -->
+        <article class="resume-sheet" id="resumeFormattedSheet" hidden>
+          <header class="rs-head">
+            <h1>PRITKUMAR PATEL</h1>
+            <p class="rs-role">AI &amp; ML ENGINEER</p>
+            <p class="rs-contact">
+              patelpreet3118@gmail.com &bull; Padra, Vadodara &bull; GitHub: github.com/preetpate &bull; LinkedIn: Patel Preet
+            </p>
+          </header>
+
+          <section class="rs-sec">
+            <h2>Professional Summary</h2>
+            <p>
+              Motivated AI/ML enthusiast with hands-on experience in Python, SQL, data analysis, and machine learning projects.
+              Skilled in data preprocessing, EDA, visualization, and implementing ML models using Scikit-learn. Developed practical
+              projects including predictive maintenance, customer churn prediction, and sales &amp; profit analysis, and currently
+              strengthening knowledge of machine learning and AI concepts through hands-on learning.
+            </p>
+          </section>
+
+          <section class="rs-sec">
+            <h2>Technical Skills</h2>
+            <ul class="rs-kv">
+              <li><strong>Languages &amp; Querying:</strong> Python, SQL</li>
+              <li><strong>Data Analysis &amp; ML Libraries:</strong> NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn</li>
+              <li><strong>Machine Learning:</strong> Linear Regression, Logistic Regression, Feature Engineering, Basic Model Evaluation</li>
+              <li><strong>ML &amp; Visualization Tools:</strong> Streamlit, SHAP</li>
+              <li><strong>Deep Learning:</strong> ANN, CNN, RNN, Activation function, Backpropagation</li>
+              <li><strong>Tools &amp; Development:</strong> VS Code, Jupyter Notebook, Anaconda</li>
+              <li><strong>AI Tools &amp; Platforms:</strong> ChatGPT, Claude, GitHub Copilot, Cursor, Gemini</li>
+              <li><strong>Databases &amp; Version Control:</strong> MySQL, Git, GitHub</li>
+            </ul>
+          </section>
+
+          <section class="rs-sec">
+            <h2>Projects</h2>
+
+            <div class="rs-item">
+              <div class="rs-item__top">
+                <h3>AI-Powered Predictive Maintenance &amp; Equipment Failure Prediction</h3>
+                <span>Python, Pandas, NumPy, Scikit-learn, SHAP, Streamlit</span>
+              </div>
+              <p class="rs-meta">GitHub: https://github.com/preetpate/predictive_maintenance-Streamlit-project</p>
+              <ul>
+                <li>Cleaned and prepared 400 synthetic industrial machine records across 14 sensor, operational, and maintenance features (Pumps, Compressors, Motors, Conveyors, Turbines).</li>
+                <li>Trained and compared Random Forest and Gradient Boosting classifiers for 14-day failure risk prediction (~8% failure rate).</li>
+                <li>Evaluated performance using ROC-AUC, PR-AUC, Precision-Recall curves, and confusion matrix for imbalanced classification.</li>
+                <li>Integrated SHAP explainability globally and per machine inside a Streamlit dashboard.</li>
+              </ul>
+            </div>
+
+            <div class="rs-item">
+              <div class="rs-item__top">
+                <h3>Customer Churn Prediction</h3>
+                <span>Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn</span>
+              </div>
+              <p class="rs-meta">GitHub: https://github.com/preetpate/Customer-Churn-Ml</p>
+              <ul>
+                <li>Built a classification model to predict whether a customer is likely to churn based on customer-related features.</li>
+                <li>Performed exploratory data analysis and preprocessing including feature encoding, scaling, and feature engineering.</li>
+              </ul>
+            </div>
+
+            <div class="rs-item">
+              <div class="rs-item__top">
+                <h3>Sales &amp; Profit Data Analysis</h3>
+                <span>Python, Pandas, NumPy, Matplotlib, Seaborn</span>
+              </div>
+              <p class="rs-meta">GitHub: https://github.com/preetpate/Sales-Profit-Data-Analysis</p>
+              <ul>
+                <li>Analyzed and visualized 6 months of monthly sales, profit, and order data using Pandas, Matplotlib, and Seaborn.</li>
+                <li>Created sales and profit trend charts, monthly order analysis, a correlation heatmap, and a Sales-vs-Profit scatter plot.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="rs-sec">
+            <h2>Experience</h2>
+            <div class="rs-item">
+              <div class="rs-item__top">
+                <h3>AI &amp; ML Intern &mdash; MaMo TechnoLabs LLP</h3>
+                <span>Sep 2026 &ndash; Oct 2026</span>
+              </div>
+              <ul>
+                <li>Worked with Python, NumPy, Pandas, Matplotlib, and Seaborn for data analysis and visualization.</li>
+                <li>Practiced SQL for data retrieval, filtering, aggregation, and basic database operations.</li>
+                <li>Worked on data cleaning, preprocessing, EDA, and basic machine learning models.</li>
+                <li>Used Streamlit to create simple interactive ML applications and gained end-to-end AI/ML workflow experience.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="rs-sec rs-two-col">
+            <div>
+              <h2>Education</h2>
+              <p><strong>Diploma in Computer Engineering</strong><br />Parul University &bull; 2022 &ndash; 2025 &bull; CGPA: 7.45</p>
+            </div>
+            <div>
+              <h2>Certifications &amp; Languages</h2>
+              <p><strong>Certifications:</strong> Python (HackerRank), SQL Intermediate (HackerRank)<br /><strong>Languages:</strong> Gujarati, Hindi, Conversational English</p>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
