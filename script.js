@@ -601,126 +601,12 @@
 
   initAmbientGrid();
 
-  // 11. Text Resume Viewer & Download System (No phone number included)
-  const RESUME_PLAIN_TEXT = `PRITKUMAR PATEL
-AI & ML ENGINEER
-Email: patelpreet3118@gmail.com | Location: Padra, Vadodara
-LinkedIn: Patel Preet | GitHub: https://github.com/preetpate
-
-========================================
-PROFESSIONAL SUMMARY
-========================================
-Motivated AI/ML enthusiast with hands-on experience in Python, SQL, data analysis,
-and machine learning projects. Skilled in data preprocessing, EDA, visualization,
-and implementing basic ML models using Scikit-learn. Developed practical projects
-including predictive maintenance, customer churn prediction, and sales & profit
-analysis, and currently strengthening knowledge of machine learning and AI
-concepts through hands-on learning.
-
-========================================
-TECHNICAL SKILLS
-========================================
-- Languages & Querying: Python, SQL
-- Data Analysis & ML Libraries: NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn
-- Machine Learning: Linear Regression, Feature Engineering, Logistic Regression,
-  Basic Model Evaluation
-- ML & Visualization Tools: Streamlit, SHAP
-- Deep Learning: ANN, CNN, RNN, Activation function, Backpropagation
-- Tools & Development: VS Code, Jupyter Notebook, Anaconda
-- AI Tools & Platforms: ChatGPT, Claude, GitHub Copilot, Cursor, Gemini
-- Databases: MySQL
-- Version Control: Git, GitHub
-
-========================================
-PROJECTS
-========================================
-1. AI-Powered Predictive Maintenance & Equipment Failure Prediction
-   Tech Stack: Python, Pandas, NumPy, Scikit-learn, SHAP, Streamlit
-   GitHub: https://github.com/preetpate/predictive_maintenance-Streamlit-project
-   Summary: Built a machine learning system to predict whether industrial
-   equipment is likely to fail within the next 14 days and help maintenance
-   teams prioritize high-risk machines.
-   - Cleaned and prepared 400 synthetic industrial machine records with 14 sensor,
-     operational, and maintenance features (Pumps, Compressors, Motors,
-     Conveyors, and Turbines).
-   - Trained and compared Random Forest and Gradient Boosting classifiers (~8%
-     failure rate in the synthetic dataset).
-   - Evaluated performance using ROC-AUC, PR-AUC, Precision-Recall curves, and
-     confusion matrix instead of relying only on accuracy.
-   - Integrated SHAP explainability globally and for individual machines.
-
-2. Customer Churn Prediction
-   Tech Stack: Python, Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
-   GitHub: https://github.com/preetpate/Customer-Churn-Ml
-   Summary: Built a machine learning classification model to predict whether a
-   customer is likely to churn based on customer-related features.
-   - Performed exploratory data analysis and data preprocessing, including
-     feature encoding, scaling, and feature engineering.
-
-3. Sales & Profit Data Analysis
-   Tech Stack: Python, Pandas, NumPy, Matplotlib, Seaborn
-   GitHub: https://github.com/preetpate/Sales-Profit-Data-Analysis
-   Summary: Analyzed 6 months of sales, profit, and order data to identify
-   business trends and relationships between sales performance and profitability.
-   - Created sales and profit trend charts, monthly order analysis, a
-     correlation heatmap, and a Sales-vs-Profit scatter plot.
-
-========================================
-EXPERIENCE
-========================================
-AI & ML Intern — MaMo TechnoLabs LLP (Sep 2026 – Oct 2026)
-- Worked with Python, NumPy, Pandas, Matplotlib, and Seaborn for data analysis
-  and visualization.
-- Practiced SQL for data retrieval, filtering, aggregation, and basic database
-  operations.
-- Worked on data cleaning, preprocessing, EDA, and basic machine learning models.
-- Used Streamlit to create simple interactive ML applications.
-- Gained practical understanding of the end-to-end AI/ML workflow from data
-  preparation to model evaluation.
-
-========================================
-EDUCATION
-========================================
-Diploma in Computer Engineering
-Parul University | 2022 – 2025 | CGPA: 7.45
-
-========================================
-CERTIFICATIONS
-========================================
-- Python — HackerRank
-- SQL (Intermediate) — HackerRank
-
-========================================
-LANGUAGES
-========================================
-Gujarati, Hindi, Conversational English
-`;
-
+  // 11. Formatted Resume Viewer & PDF Download (No phone number included)
   const initResumeSystem = () => {
     const modal = document.getElementById("resumeModal");
-    const plainPre = document.getElementById("resumePlainText");
-    const formattedSheet = document.getElementById("resumeFormattedSheet");
-    const copyResumeBtn = document.getElementById("copyResumeBtn");
-    const printResumeBtn = document.getElementById("printResumeBtn");
-    const viewButtons = document.querySelectorAll("[data-resume-view]");
     const openTriggers = document.querySelectorAll("[data-open-resume]");
     const closeTriggers = document.querySelectorAll("[data-close-resume]");
     const downloadTriggers = document.querySelectorAll("[data-download-resume]");
-
-    if (plainPre) {
-      plainPre.textContent = RESUME_PLAIN_TEXT;
-    }
-
-    const setResumeView = (mode) => {
-      const isText = mode === "text";
-      if (plainPre) plainPre.hidden = !isText;
-      if (formattedSheet) formattedSheet.hidden = isText;
-      viewButtons.forEach((btn) => {
-        const active = btn.dataset.resumeView === mode;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-    };
 
     const openModal = () => {
       if (!modal) return;
@@ -749,65 +635,15 @@ Gujarati, Hindi, Conversational English
       }
     });
 
-    viewButtons.forEach((btn) => {
-      btn.addEventListener("click", () => setResumeView(btn.dataset.resumeView));
-    });
-
-    if (copyResumeBtn) {
-      let timer;
-      copyResumeBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(RESUME_PLAIN_TEXT);
-          copyResumeBtn.textContent = "Copied!";
-        } catch {
-          copyResumeBtn.textContent = "Select & Copy";
-        }
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          copyResumeBtn.textContent = "Copy Text";
-        }, 2000);
-      });
-    }
-
-    const triggerTxtDownload = (btn) => {
-      const blob = new Blob([RESUME_PLAIN_TEXT], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "Pritkumar_Patel_Resume.txt";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-      const label = btn.querySelector(".download-btn__label");
-      if (label) {
-        const original = label.textContent;
-        label.textContent = "Downloaded!";
-        btn.classList.add("is-downloaded");
-        setTimeout(() => {
-          label.textContent = original;
-          btn.classList.remove("is-downloaded");
-        }, 2000);
-      }
-    };
-
     downloadTriggers.forEach((btn) => {
       btn.addEventListener("click", () => {
-        triggerTxtDownload(btn);
-        if (menuToggle && mobileDrawer) {
-          menuToggle.setAttribute("aria-expanded", "false");
-          mobileDrawer.hidden = true;
-        }
+        const wasHidden = modal && modal.hidden;
+        if (wasHidden) openModal();
+        setTimeout(() => {
+          window.print();
+        }, wasHidden ? 90 : 0);
       });
     });
-
-    if (printResumeBtn) {
-      printResumeBtn.addEventListener("click", () => {
-        setResumeView("formatted");
-        window.print();
-      });
-    }
   };
 
   initResumeSystem();

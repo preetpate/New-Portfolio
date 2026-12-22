@@ -306,24 +306,24 @@
                   <span>14-day horizon</span>
                 </div>
                 <svg class="data-svg shap-svg" viewBox="0 0 320 170" role="img" aria-label="Illustrative SHAP feature contribution chart">
-                  <line x1="120" y1="16" x2="120" y2="152" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 3" />
-                  <text x="16" y="38" class="svg-label">Vibration RMS</text>
-                  <rect x="120" y="25" width="150" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 0ms;" />
-                  <text x="276" y="37" class="svg-val">+0.42</text>
+                  <line x1="156" y1="16" x2="156" y2="152" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 3" />
+                  <text x="10" y="38" class="svg-label">Vibration RMS</text>
+                  <rect x="156" y="25" width="112" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 0ms;" />
+                  <text x="274" y="37" class="svg-val">+0.42</text>
 
-                  <text x="16" y="70" class="svg-label">Bearing Temp</text>
-                  <rect x="120" y="57" width="112" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 80ms;" />
-                  <text x="238" y="69" class="svg-val">+0.31</text>
+                  <text x="10" y="70" class="svg-label">Bearing Temp</text>
+                  <rect x="156" y="57" width="84" height="16" rx="3" class="bar-accent anim-bar" style="--bar-delay: 80ms;" />
+                  <text x="246" y="69" class="svg-val">+0.31</text>
 
-                  <text x="16" y="102" class="svg-label">Prior Failures</text>
-                  <rect x="120" y="89" width="76" height="16" rx="3" class="bar-warm anim-bar" style="--bar-delay: 160ms;" />
-                  <text x="202" y="101" class="svg-val">+0.21</text>
+                  <text x="10" y="102" class="svg-label">Prior Failures</text>
+                  <rect x="156" y="89" width="58" height="16" rx="3" class="bar-warm anim-bar" style="--bar-delay: 160ms;" />
+                  <text x="220" y="101" class="svg-val">+0.21</text>
 
-                  <text x="16" y="134" class="svg-label">Oil Quality</text>
-                  <rect x="64" y="121" width="56" height="16" rx="3" class="bar-muted anim-bar" style="--bar-delay: 240ms;" />
-                  <text x="30" y="133" class="svg-val">-0.16</text>
+                  <text x="10" y="134" class="svg-label">Oil Quality</text>
+                  <text x="114" y="133" text-anchor="end" class="svg-val">-0.16</text>
+                  <rect x="120" y="121" width="36" height="16" rx="3" class="bar-muted anim-bar anim-bar--neg" style="--bar-delay: 240ms;" />
 
-                  <text x="120" y="164" text-anchor="middle" class="svg-axis">Impact on failure risk</text>
+                  <text x="156" y="164" text-anchor="middle" class="svg-axis">Impact on failure risk</text>
                 </svg>
               </div>
             </div>
@@ -747,14 +747,14 @@
             <p class="section-kicker section-kicker--light">Get in Touch</p>
             <h2 class="contact-title">Open to AI &amp; ML opportunities, internships, and data projects.</h2>
             <p class="contact-desc">
-              Based in Padra, Vadodara. Feel free to reach out by email, view my resume in text, or explore my code on GitHub.
+              Based in Padra, Vadodara. Feel free to reach out by email, view my resume, or explore my code on GitHub.
             </p>
             <div class="contact-resume-actions">
               <button type="button" class="btn btn--dark-outline" data-open-resume>
-                View Resume in Text
+                Resume
               </button>
               <button type="button" class="btn btn--dark-solid" data-download-resume>
-                <span class="download-btn__label">Download Resume (.txt)</span>
+                Download Resume
               </button>
             </div>
           </div>
@@ -790,12 +790,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="yearNow">2026</span> Pritkumar Patel. Designed &amp; built with clean HTML, CSS &amp; JavaScript.</p>
+      <p>&copy; <span id="yearNow">2026</span> Pritkumar Patel</p>
       <a href="#top" class="back-top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Text & Printable Resume Modal -->
+  <!-- Formatted & Printable Resume Modal -->
   <div
     class="resume-modal"
     id="resumeModal"
@@ -808,40 +808,13 @@
     <div class="resume-modal__dialog">
       <div class="resume-modal__bar">
         <div class="resume-modal__heading">
-          <span class="resume-modal__kicker">Resume Document</span>
+          <span class="resume-modal__kicker">Resume</span>
           <h2 class="resume-modal__title" id="resumeModalTitle">Pritkumar Patel &mdash; AI &amp; ML Engineer</h2>
         </div>
 
         <div class="resume-modal__controls">
-          <div class="resume-view-switch" role="tablist" aria-label="Resume display mode">
-            <button
-              type="button"
-              class="rv-btn is-active"
-              role="tab"
-              aria-selected="true"
-              data-resume-view="text"
-            >
-              Plain Text
-            </button>
-            <button
-              type="button"
-              class="rv-btn"
-              role="tab"
-              aria-selected="false"
-              data-resume-view="formatted"
-            >
-              Formatted
-            </button>
-          </div>
-
-          <button type="button" class="rm-action" id="copyResumeBtn">
-            Copy Text
-          </button>
           <button type="button" class="rm-action rm-action--primary" data-download-resume>
-            <span class="download-btn__label">Download .txt</span>
-          </button>
-          <button type="button" class="rm-action" id="printResumeBtn">
-            Save / Print PDF
+            Download Resume
           </button>
           <button
             type="button"
@@ -856,11 +829,8 @@
       </div>
 
       <div class="resume-modal__body">
-        <!-- Plain Text View (Default) -->
-        <pre class="resume-text-doc" id="resumePlainText"></pre>
-
-        <!-- Clean Formatted / Print-Ready View -->
-        <article class="resume-sheet" id="resumeFormattedSheet" hidden>
+        <!-- Clean Formatted / Print-Ready Resume -->
+        <article class="resume-sheet" id="resumeFormattedSheet">
           <header class="rs-head">
             <h1>PRITKUMAR PATEL</h1>
             <p class="rs-role">AI &amp; ML ENGINEER</p>
